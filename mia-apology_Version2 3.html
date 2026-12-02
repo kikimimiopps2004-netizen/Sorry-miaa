@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A little note for Mia 💗</title>
+  <style>
+    :root {
+      --pink: #f27da8;
+      --deep-pink: #d94f83;
+      --pale-pink: #fff0f5;
+      --cream: #fffaf6;
+      --ink: #563b49;
+      --muted: #876e7b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, #ffe1ec 0 7%, transparent 7.5%),
+        radial-gradient(circle at 88% 78%, #ffe1ec 0 9%, transparent 9.5%),
+        linear-gradient(135deg, #fff8f5, #fff0f6);
+    }
+
+    main {
+      width: min(760px, 100%);
+      margin: 0 auto;
+    }
+
+    .card {
+      margin-bottom: 22px;
+      padding: clamp(22px, 5vw, 38px);
+      border: 1px solid #f8d7e3;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 14px 40px rgba(170, 88, 121, 0.11);
+    }
+
+    header { text-align: center; }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--deep-pink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #b94776;
+      font-size: clamp(2.2rem, 8vw, 4rem);
+      line-height: 1.05;
+    }
+
+    .intro {
+      max-width: 520px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      color: #b94776;
+      font-size: 1.5rem;
+    }
+
+    .hint {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .game-area {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+      border: 2px dashed #f3b9ce;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle, #fff 1.5px, transparent 2px) 0 0 / 24px 24px,
+        #fff4f8;
+    }
+
+    .game-heart {
+      position: absolute;
+      display: none;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: 2.8rem;
+      line-height: 1;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 4px 5px #e9a1bd);
+      animation: bob 0.8s ease-in-out infinite alternate;
+    }
+
+    .game-heart:focus-visible,
+    button:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #b94776;
+      outline-offset: 3px;
+    }
+
+    @keyframes bob {
+      to { transform: translate(-50%, -50%) translateY(-7px) rotate(8deg); }
+    }
+
+    .game-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button.action {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--pink);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    button.action:hover:not(:disabled) {
+      background: var(--deep-pink);
+      transform: translateY(-2px);
+    }
+
+    button.action:disabled {
+      cursor: default;
+      opacity: 0.65;
+    }
+
+    .score {
+      margin-left: auto;
+      color: var(--deep-pink);
+      font-weight: 800;
+    }
+
+    .game-status {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 210px;
+      resize: vertical;
+      padding: 16px;
+      border: 1px solid #efc3d3;
+      border-radius: 16px;
+      color: var(--ink);
+      background: #fffafb;
+      font: inherit;
+      line-height: 1.7;
+    }
+
+    .letter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .copy-status {
+      color: var(--deep-pink);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      padding: 4px 12px 10px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="card">
+      <p class="eyebrow">A tiny something for you</p>
+      <h1>Hi, Mia 💗</h1>
+      <p class="intro">
+        I’m sorry I was out for so long makan asde keep waiting all that time and i create this website
+        to tell u am sorry and hope u forgive me , next time i will tell eza knt rah at2akhar ktiir
+        sorry again mia.
+      </p>
+    </header>
+
+    <section class="card" aria-labelledby="game-title">
+      <h2 id="game-title">A little heart-catching game 💕</h2>
+      <p class="hint">Catch as many hearts as you can before the timer runs out!</p>
+
+      <div class="game-area" id="gameArea" aria-label="Heart-catching game area">
+        <button class="game-heart" id="heart" type="button" aria-label="Catch the heart">💖</button>
+      </div>
+
+      <div class="game-controls">
+        <button class="action" id="startButton" type="button">Start the game</button>
+        <span class="score" id="score">Hearts: 0 · Time: 20</span>
+      </div>
+      <p class="game-status" id="gameStatus" aria-live="polite">
+        Ready when you are!
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="letter-title">
+      <h2 id="letter-title">A note for Mia 💌</h2>
+      <p class="hint">Make this sound like you before you send it.</p>
+
+      <label for="letter" class="eyebrow"> My apology letter</label>
+      <textarea id="letter">Hey Mia 💗
+
+ I’m sorry I was out for so long and didn’t text you. I should’ve checked in, and I’m sorry if I made you worry or feel ignored makane asde a3mel
+ hek. I wasn’t trying to make you feel that way wlah i will try to do better im sorry again i should have told u that i might be late. next time 
+ i will make sure to tell u before i went out sorry again.
+ I hope you’re sleeping well.I just wanted you to know I’m thinking of you, and I’ll do better about keeping you updated next time wlah
+
+Goodnight </textarea>
+
+      <div class="letter-actions">
+        <button class="action" id="copyButton" type="button">Copy my letter</button>
+        <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <footer> Btw i choose  pink because ur bakery is pink 🌷</footer>
+  </main>
+
+  <script>
+    const heart = document.getElementById("heart");
+    const gameArea = document.getElementById("gameArea");
+    const startButton = document.getElementById("startButton");
+    const scoreDisplay = document.getElementById("score");
+    const gameStatus = document.getElementById("gameStatus");
+
+    let score = 0;
+    let timeLeft = 20;
+    let timerId = null;
+    let playing = false;
+
+    function updateScore() {
+      scoreDisplay.textContent = `Hearts: ${score} · Time: ${timeLeft}`;
+    }
+
+    function moveHeart() {
+      const x = 10 + Math.random() * 80;
+      const y = 16 + Math.random() * 68;
+      heart.style.left = `${x}%`;
+      heart.style.top = `${y}%`;
+    }
+
+    function endGame() {
+      playing = false;
+      clearInterval(timerId);
+      heart.style.display = "none";
+      startButton.disabled = false;
+      startButton.textContent = "Play again";
+      gameStatus.textContent = `You caught ${score} ${score === 1 ? "heart" : "hearts"} Mia! 💗`;
+    }
+
+    startButton.addEventListener("click", () => {
+      score = 0;
+      timeLeft = 20;
+      playing = true;
+      startButton.disabled = true;
+      startButton.textContent = "Game in progress…";
+      gameStatus.textContent = "Catch those hearts!";
+      heart.style.display = "block";
+      moveHeart();
+      updateScore();
+
+      timerId = setInterval(() => {
+        timeLeft -= 1;
+        updateScore();
+        if (timeLeft <= 0) endGame();
+      }, 1000);
+    });
+
+    heart.addEventListener("click", () => {
+      if (!playing) return;
+      score += 1;
+      updateScore();
+      moveHeart();
+    });
+
+    document.getElementById("copyButton").addEventListener("click", async () => {
+      const letter = document.getElementById("letter");
+      const status = document.getElementById("copyStatus");
+
+      try {
+        await navigator.clipboard.writeText(letter.value);
+        status.textContent = "Copied! Ready to send 💌";
+      } catch {
+        letter.focus();
+        letter.select();
+        status.textContent = "Your letter is selected — copy it to send 💌";
+      }
+    });
+  </script>
+</body>
+</html>
